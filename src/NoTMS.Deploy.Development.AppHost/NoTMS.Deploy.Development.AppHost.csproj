@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+        <OutputType>Exe</OutputType>
+        <TargetFramework>net11.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <UserSecretsId>6385ee4c-e482-4906-b5ef-d9e9bd2c5453</UserSecretsId>
+        <RootNamespace>AppHost1</RootNamespace>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.1"/>
+        <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.1"/>
+        <PackageReference Include="Scalar.Aspire" Version="1.5.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\NoTMS.Common.WebApi\NoTMS.Common.WebApi.csproj" />
+    </ItemGroup>
+
+</Project>

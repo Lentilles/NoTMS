@@ -8,6 +8,7 @@
   </Folder>
   <Folder Name="/src/Deploy/" />
   <Folder Name="/src/Deploy/Development/">
+    <Project Path="src/Deploy/Development/NoTMS.Deploy.Development.ServiceDefaults/NoTMS.Deploy.Development.ServiceDefaults.csproj" />
     <Project Path="src\NoTMS.Deploy.Development.AppHost\NoTMS.Deploy.Development.AppHost.csproj" />
   </Folder>
   <Folder Name="/src/Deploy/Production/" />
@@ -43,4 +44,8 @@
     <Project Path="src/NoTMS.Users.Infrastructure/NoTMS.Users.Infrastructure.csproj" />
     <Project Path="src/NoTMS.Users.Presentation/NoTMS.Users.Presentation.csproj" />
   </Folder>
+  <Folder Name="/src/Runtimes/">
+    <Project Path="src/Runtimes/NoTMS.Runtimes.Migrator/NoTMS.Runtimes.Migrator.csproj" />
+  </Folder>
+  <Folder Name="/tests/" />
 </Solution>

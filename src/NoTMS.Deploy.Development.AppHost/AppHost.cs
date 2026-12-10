@@ -2,19 +2,12 @@ using Scalar.Aspire;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
-var api = builder.AddDotnetProject("NoTMS", 
-        Path.Combine("..", "NoTMS.Common.WebApi", "NoTMS.Common.WebApi.csproj"));
+var api = builder.AddDotnetProject("NoTMS",
+    Path.Combine("..", "NoTMS.Common.WebApi", "NoTMS.Common.WebApi.csproj"));
 
-builder.AddScalarApiReference(options =>
-{
-    options.Theme = ScalarTheme.Halloween;
-    options.AllowSelfSignedCertificates = true;
-})
-.WithApiReference(api)
-.WithUrlForEndpoint("https", x =>
-{
-    x.Url = "/scalar";
-    x.DisplayText = "Scalar Doc";
-});
+builder.AddScalarApiReference(options => options
+        .WithTheme(ScalarTheme.Halloween)
+        .AllowSelfSignedCertificates())
+    .WithApiReference(api);
 
 builder.Build().Run();

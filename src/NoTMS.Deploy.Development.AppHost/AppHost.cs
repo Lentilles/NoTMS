@@ -3,7 +3,7 @@ using Scalar.Aspire;
 var builder = DistributedApplication.CreateBuilder(args);
 
 var api = builder.AddDotnetProject("NoTMS",
-    Path.Combine("..", "NoTMS.Common.WebApi", "NoTMS.Common.WebApi.csproj"));
+    Path.Combine("..", "NoTMS.Runtimes.WebApi", "NoTMS.Runtimes.WebApi.csproj"));
 
 builder.AddScalarApiReference(options => options
         .WithTheme(ScalarTheme.Halloween)

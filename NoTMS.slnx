@@ -4,7 +4,6 @@
     <Project Path="src/NoTMS.Common.Application/NoTMS.Common.Application.csproj" />
     <Project Path="src/NoTMS.Common.Domain/NoTMS.Common.Domain.csproj" />
     <Project Path="src/NoTMS.Common.Infrastructure/NoTMS.Common.Infrastructure.csproj" />
-    <Project Path="src\NoTMS.Common.WebApi\NoTMS.Common.WebApi.csproj" />
   </Folder>
   <Folder Name="/src/Deploy/" />
   <Folder Name="/src/Deploy/Development/">
@@ -46,6 +45,7 @@
   </Folder>
   <Folder Name="/src/Runtimes/">
     <Project Path="src/Runtimes/NoTMS.Runtimes.Migrator/NoTMS.Runtimes.Migrator.csproj" />
+    <Project Path="src\NoTMS.Runtimes.WebApi\NoTMS.Runtimes.WebApi.csproj" />
   </Folder>
   <Folder Name="/tests/" />
 </Solution>

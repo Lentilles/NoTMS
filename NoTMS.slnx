@@ -1,5 +1,10 @@
 <Solution>
   <Folder Name="/src/" />
+  <Folder Name="/src/BuildingBlocks/" />
+  <Folder Name="/src/BuildingBlocks/Messaging/">
+    <Project Path="src/BuildingBlocks.Messaging.Abstraction/BuildingBlocks.Messaging.Abstraction.csproj" />
+    <Project Path="src/BuildingBlocks.Messaging.Kafka/BuildingBlocks.Messaging.Kafka.csproj" />
+  </Folder>
   <Folder Name="/src/Common/">
     <Project Path="src/NoTMS.Common.Application/NoTMS.Common.Application.csproj" />
     <Project Path="src/NoTMS.Common.Domain/NoTMS.Common.Domain.csproj" />

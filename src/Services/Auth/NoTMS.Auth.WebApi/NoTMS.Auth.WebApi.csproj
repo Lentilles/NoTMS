@@ -15,9 +15,9 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\Deploy\Development\NoTMS.Deploy.Development.ServiceDefaults\NoTMS.Deploy.Development.ServiceDefaults.csproj" />
-      <ProjectReference Include="..\NoTMS.WebApi.Extensions\NoTMS.WebApi.Extensions.csproj" />
-      <ProjectReference Include="..\NoTMS.Libraries.Result\NoTMS.Libraries.Result.csproj" />
+      <ProjectReference Include="..\..\..\Deploy\Development\NoTMS.Deploy.Development.ServiceDefaults\NoTMS.Deploy.Development.ServiceDefaults.csproj" />
+      <ProjectReference Include="..\..\..\BuildingBlocks\WebApi\NoTMS.WebApi.Extensions\NoTMS.WebApi.Extensions.csproj" />
+      <ProjectReference Include="..\..\..\Libs\NoTMS.Libraries.Result\NoTMS.Libraries.Result.csproj" />
     </ItemGroup>
 
     <ItemGroup>

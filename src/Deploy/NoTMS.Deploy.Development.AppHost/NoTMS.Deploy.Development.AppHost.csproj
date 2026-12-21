@@ -6,7 +6,7 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <UserSecretsId>6385ee4c-e482-4906-b5ef-d9e9bd2c5453</UserSecretsId>
-        <RootNamespace>AppHost1</RootNamespace>
+        <RootNamespace>NoTMS.Deploy.Development.AppHost</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>
@@ -17,7 +17,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\NoTMS.Auth.WebApi\NoTMS.Auth.WebApi.csproj" />
+      <ProjectReference Include="..\..\Services\Auth\NoTMS.Auth.WebApi\NoTMS.Auth.WebApi.csproj" />
     </ItemGroup>
 
 </Project>

@@ -1,6 +1,0 @@
-@NoTMS.WebApi_HostAddress = http://localhost:5118
-
-GET {{NoTMS.WebApi_HostAddress}}/openapi/v1.json
-Accept: application/json
-
-###

@@ -17,7 +17,7 @@
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\NoTMS.Runtimes.WebApi\NoTMS.Runtimes.WebApi.csproj" />
+      <ProjectReference Include="..\NoTMS.Auth.WebApi\NoTMS.Auth.WebApi.csproj" />
     </ItemGroup>
 
 </Project>

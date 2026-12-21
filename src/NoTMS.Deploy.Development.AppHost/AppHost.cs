@@ -2,10 +2,11 @@ using Scalar.Aspire;
 
 var builder = DistributedApplication.CreateBuilder(args);
 
-var api = builder.AddDotnetProject("NoTMS",
-    Path.Combine("..", "NoTMS.Runtimes.WebApi", "NoTMS.Runtimes.WebApi.csproj"));
+var kafka = builder.AddKafka("NoTmsBroker");
 
-builder.AddKafka("NoTmsBroker");
+var api = builder.AddDotnetProject("NoTMS",
+    Path.Combine("..", "NoTMS.Auth.WebApi", "NoTMS.Auth.WebApi.csproj"))
+    .WithReference(kafka);
 
 builder.AddScalarApiReference(options => options
         .WithTheme(ScalarTheme.Halloween)

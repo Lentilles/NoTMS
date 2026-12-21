@@ -2,49 +2,49 @@
   <Folder Name="/src/" />
   <Folder Name="/src/BuildingBlocks/" />
   <Folder Name="/src/BuildingBlocks/Messaging/">
-    <Project Path="src\NoTMS.Messaging.Abstraction\NoTMS.Messaging.Abstraction.csproj" />
-    <Project Path="src\NoTMS.Messaging.Kafka\NoTMS.Messaging.Kafka.csproj" />
+    <Project Path="src/BuildingBlocks/Messaging/NoTMS.Messaging.Abstraction/NoTMS.Messaging.Abstraction.csproj" />
+    <Project Path="src/BuildingBlocks/Messaging/NoTMS.Messaging.Kafka/NoTMS.Messaging.Kafka.csproj" />
   </Folder>
   <Folder Name="/src/BuildingBlocks/WebApi/">
-    <Project Path="src\NoTMS.WebApi.Extensions\NoTMS.WebApi.Extensions.csproj" />
+    <Project Path="src/BuildingBlocks/WebApi/NoTMS.WebApi.Extensions/NoTMS.WebApi.Extensions.csproj" />
   </Folder>
   <Folder Name="/src/Deploy/" />
   <Folder Name="/src/Deploy/Development/">
     <Project Path="src/Deploy/Development/NoTMS.Deploy.Development.ServiceDefaults/NoTMS.Deploy.Development.ServiceDefaults.csproj" />
-    <Project Path="src\NoTMS.Deploy.Development.AppHost\NoTMS.Deploy.Development.AppHost.csproj" />
+    <Project Path="src/Deploy/NoTMS.Deploy.Development.AppHost/NoTMS.Deploy.Development.AppHost.csproj" />
   </Folder>
   <Folder Name="/src/Deploy/Production/" />
   <Folder Name="/src/Libraries/">
-    <Project Path="src\NoTMS.Libraries.Result\NoTMS.Libraries.Result.csproj" />
+    <Project Path="src/Libs/NoTMS.Libraries.Result/NoTMS.Libraries.Result.csproj" />
   </Folder>
-  <Folder Name="/src/Modules/" />
-  <Folder Name="/src/Modules/Auth/">
-    <Project Path="src/NoTMS.Auth.Infrastructure/NoTMS.Auth.Infrastructure.csproj" />
-    <Project Path="src\NoTMS.Auth.WebApi\NoTMS.Auth.WebApi.csproj" />
+  <Folder Name="/src/Services/" />
+  <Folder Name="/src/Services/Auth/">
+    <Project Path="src/Services/Auth/NoTMS.Auth.Infrastructure/NoTMS.Auth.Infrastructure.csproj" />
+    <Project Path="src/Services/Auth/NoTMS.Auth.WebApi/NoTMS.Auth.WebApi.csproj" />
   </Folder>
-  <Folder Name="/src/Modules/Comments/">
-    <Project Path="src/NoTMS.Comments.Application/NoTMS.Comments.Application.csproj" />
-    <Project Path="src/NoTMS.Comments.Domain/NoTMS.Comments.Domain.csproj" />
-    <Project Path="src/NoTMS.Comments.Infrastructure/NoTMS.Comments.Infrastructure.csproj" />
-    <Project Path="src\NoTMS.Comments.WebApi\NoTMS.Comments.WebApi.csproj" />
+  <Folder Name="/src/Services/Comments/">
+    <Project Path="src/Services/Comments/NoTMS.Comments.Application/NoTMS.Comments.Application.csproj" />
+    <Project Path="src/Services/Comments/NoTMS.Comments.Domain/NoTMS.Comments.Domain.csproj" />
+    <Project Path="src/Services/Comments/NoTMS.Comments.Infrastructure/NoTMS.Comments.Infrastructure.csproj" />
+    <Project Path="src/Services/Comments/NoTMS.Comments.WebApi/NoTMS.Comments.WebApi.csproj" />
   </Folder>
-  <Folder Name="/src/Modules/Tenants/">
-    <Project Path="src/NoTMS.Tenants.Application/NoTMS.Tenants.Application.csproj" />
-    <Project Path="src/NoTMS.Tenants.Domain/NoTMS.Tenants.Domain.csproj" />
-    <Project Path="src/NoTMS.Tenants.Infrastructure/NoTMS.Tenants.Infrastructure.csproj" />
-    <Project Path="src/NoTMS.Tenants.WebApi/NoTMS.Tenants.WebApi.csproj" />
+  <Folder Name="/src/Services/Tenants/">
+    <Project Path="src/Services/Tenants/NoTMS.Tenants.Application/NoTMS.Tenants.Application.csproj" />
+    <Project Path="src/Services/Tenants/NoTMS.Tenants.Domain/NoTMS.Tenants.Domain.csproj" />
+    <Project Path="src/Services/Tenants/NoTMS.Tenants.Infrastructure/NoTMS.Tenants.Infrastructure.csproj" />
+    <Project Path="src/Services/Tenants/NoTMS.Tenants.WebApi/NoTMS.Tenants.WebApi.csproj" />
   </Folder>
-  <Folder Name="/src/Modules/TestDoc/">
-    <Project Path="src/NoTMS.TestDoc.Application/NoTMS.TestDoc.Application.csproj" />
-    <Project Path="src/NoTMS.TestDoc.Infrastructure/NoTMS.TestDoc.Infrastructure.csproj" />
-    <Project Path="src/NoTMS.TestDoc.WebApi/NoTMS.TestDoc.WebApi.csproj" />
-    <Project Path="src\NoTMS.TestDoc\NoTMS.TestDoc.Domain.csproj" />
+  <Folder Name="/src/Services/TestDoc/">
+    <Project Path="src/Services/TestDoc/NoTMS.TestDoc.Application/NoTMS.TestDoc.Application.csproj" />
+    <Project Path="src/Services/TestDoc/NoTMS.TestDoc.Infrastructure/NoTMS.TestDoc.Infrastructure.csproj" />
+    <Project Path="src/Services/TestDoc/NoTMS.TestDoc.WebApi/NoTMS.TestDoc.WebApi.csproj" />
+    <Project Path="src/Services/TestDoc/NoTMS.TestDoc/NoTMS.TestDoc.Domain.csproj" />
   </Folder>
-  <Folder Name="/src/Modules/Users/">
-    <Project Path="src/NoTMS.Users.Application/NoTMS.Users.Application.csproj" />
-    <Project Path="src/NoTMS.Users.Domain/NoTMS.Users.Domain.csproj" />
-    <Project Path="src/NoTMS.Users.Infrastructure/NoTMS.Users.Infrastructure.csproj" />
-    <Project Path="src/NoTMS.Users.WebApi/NoTMS.Users.WebApi.csproj" />
+  <Folder Name="/src/Services/Users/">
+    <Project Path="src/Services/Users/NoTMS.Users.Application/NoTMS.Users.Application.csproj" />
+    <Project Path="src/Services/Users/NoTMS.Users.Domain/NoTMS.Users.Domain.csproj" />
+    <Project Path="src/Services/Users/NoTMS.Users.Infrastructure/NoTMS.Users.Infrastructure.csproj" />
+    <Project Path="src/Services/Users/NoTMS.Users.WebApi/NoTMS.Users.WebApi.csproj" />
   </Folder>
   <Folder Name="/src/SharedRuntimes/">
     <Project Path="src/Runtimes/NoTMS.Runtimes.Migrator/NoTMS.Runtimes.Migrator.csproj" />

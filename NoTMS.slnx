@@ -20,7 +20,7 @@
   <Folder Name="/src/Services/" />
   <Folder Name="/src/Services/Auth/">
     <Project Path="src/Services/Auth/NoTMS.Auth.Infrastructure/NoTMS.Auth.Infrastructure.csproj" />
-    <Project Path="src/Services/Auth/NoTMS.Auth.WebApi/NoTMS.Auth.WebApi.csproj" />
+    <Project Path="src\Services\Auth\NoTMS.Auth.WebApi\NoTMS.Auth.WebApi.csproj" />
   </Folder>
   <Folder Name="/src/Services/Comments/">
     <Project Path="src/Services/Comments/NoTMS.Comments.Application/NoTMS.Comments.Application.csproj" />

@@ -10,8 +10,7 @@ public static class ApiVersioningExtensions
 {
     public static void AddBaseApiVersioning(
         this IServiceCollection services,
-        int baseApiVersion)
-    {
+        int baseApiVersion) =>
         services.AddApiVersioning(options =>
         {
             options.DefaultApiVersion = new ApiVersion(baseApiVersion);
@@ -23,12 +22,9 @@ public static class ApiVersioningExtensions
             options.GroupNameFormat = "'v'V";
             options.SubstituteApiVersionInUrl = true;
         });
-    }
-    
+
     public static IEndpointRouteBuilder MapVersionedGroup(
         this IEndpointRouteBuilder app,
-        ApiVersionSet versionSet)
-    {
-        return app.MapGroup("v{apiVersion:apiVersion}").WithApiVersionSet(versionSet);
-    }
+        ApiVersionSet versionSet) =>
+        app.MapGroup("v{apiVersion:apiVersion}").WithApiVersionSet(versionSet);
 }

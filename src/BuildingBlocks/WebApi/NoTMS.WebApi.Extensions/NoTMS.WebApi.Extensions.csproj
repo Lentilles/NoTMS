@@ -14,10 +14,11 @@
         <PackageReference Include="Asp.Versioning.Abstractions" Version="10.2.1" />
         <PackageReference Include="Asp.Versioning.Http" Version="10.2.3" />
         <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="10.2.1" />
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0"/>
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
     </ItemGroup>
 
     <ItemGroup>
+        <ProjectReference Include="..\..\..\Libs\NoTMS.Libraries.Exceptions\NoTMS.Libraries.Exceptions.csproj" />
         <ProjectReference Include="..\..\..\Libs\NoTMS.Libraries.Result\NoTMS.Libraries.Result.csproj" />
     </ItemGroup>
 

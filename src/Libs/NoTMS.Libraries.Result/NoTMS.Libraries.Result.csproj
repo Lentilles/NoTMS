@@ -7,4 +7,8 @@
         <RootNamespace>Result</RootNamespace>
     </PropertyGroup>
 
+    <ItemGroup>
+        <ProjectReference Include="..\NoTMS.Libraries.Exceptions\NoTMS.Libraries.Exceptions.csproj" />
+    </ItemGroup>
+
 </Project>

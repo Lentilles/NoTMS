@@ -7,9 +7,7 @@ internal static class PathHelper
 
     private static string GetProjectName(string serviceName) => $"{NoTmsTag}.{serviceName}.{WebApiTag}";
     
-    public static string GetNoTmsServiceProjectPath(string serviceName)
-    {
-        return System.IO.Path.Combine("..", "..", "Services",
+    public static string GetNoTmsServiceProjectPath(string serviceName) =>
+        System.IO.Path.Combine("..", "..", "Services",
             serviceName, GetProjectName(serviceName), $"{GetProjectName(serviceName)}.csproj");
-    }
 }

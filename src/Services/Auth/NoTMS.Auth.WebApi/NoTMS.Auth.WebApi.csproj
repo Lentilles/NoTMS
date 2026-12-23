@@ -10,11 +10,8 @@
         <PackageReference Include="Asp.Versioning.Http" Version="10.2.3" />
         <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="10.2.1" />
         <PackageReference Include="Grpc.AspNetCore" Version="2.85.0" />
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0"/>
-        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
-        <PackageReference Include="Microsoft.Extensions.Options" Version="11.0.1" />
-        <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.1" />
-        <PackageReference Include="Scalar.AspNetCore.Microsoft" Version="3.4.4" />
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
+        <PackageReference Include="Scalar.AspNetCore.Microsoft" Version="3.6.0" />
     </ItemGroup>
 
     <ItemGroup>

@@ -1,4 +1,5 @@
 using System.Net;
+using NoTMS.Libraries.Exceptions;
 using Result;
 
 namespace NoTMS.WebApi.Extensions.Extensions.Result;
@@ -16,9 +17,7 @@ public static class ResultHttpErrorExtensions
                 UnauthorizedError unauthorizedError => HttpStatusCode.Unauthorized,
                 ValidationError validationError => HttpStatusCode.UnprocessableContent,
                 T unknown => null,
-                null => throw new NullReferenceException()
+                null => throw UninitializedUnionException.For<Result<T>>()
             };
-        
-        
     }
 }

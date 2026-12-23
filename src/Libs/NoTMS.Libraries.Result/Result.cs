@@ -1,35 +1,24 @@
+using NoTMS.Libraries.Exceptions;
+
 namespace Result;
 
 public union Result<T>(T, Error) where T : notnull
 {
-    public Result<T> OnSuccess(Func<T, T> onSuccess)
-    {
-        return this switch
+    public Result<T> OnSuccess(Func<T, T> onSuccess) =>
+        this switch
         {
             T value => onSuccess(value),
             Error error => error,
-            null => throw new NullReferenceException()
+            null => throw UninitializedUnionException.For<Result<T>>()
         };
-    } 
-    
-    public Result<T> OnFailure(Func<Error, Error> onFailure)
-    {
-        return this switch
+
+    public Result<T> OnFailure(Func<Error, Error> onFailure) =>
+        this switch
         {
             T value => value,
             Error error => onFailure(error),
-            null => throw new NullReferenceException()
+            null => throw UninitializedUnionException.For<Result<T>>()
         };
-    } 
-
-    public static void a()
-    {
-        Result<int> a = 5;
-
-        var v = a
-            .OnSuccess(x => x)
-            .OnFailure(err => err);
-    }
 }
 
 public closed class Error(string message)
@@ -38,10 +27,7 @@ public closed class Error(string message)
 
     protected string Message { get; } = message;
 
-    public static implicit operator string(Error error)
-    {
-        return $"{error.Code.ToUpperInvariant()}_{error.Message.ToUpperInvariant()}";
-    }
+    public static implicit operator string(Error error) => $"{error.Code.ToUpperInvariant()}_{error.Message.ToUpperInvariant()}";
 }
 
 public sealed class ValidationError(string message) : Error(message)

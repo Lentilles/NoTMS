@@ -17,13 +17,11 @@ internal static class ServiceRegisterExtensions
                     PathHelper.GetNoTmsServiceProjectPath(serviceName))
                 .WithReference(db);
         }
-        
-        
-        public IResourceBuilder<DotnetProjectResource> AddService(string serviceName)
-        {
-            return builder.AddDotnetProject(serviceName,
+
+
+        public IResourceBuilder<DotnetProjectResource> AddService(string serviceName) =>
+            builder.AddDotnetProject(serviceName,
                 PathHelper.GetNoTmsServiceProjectPath(serviceName));
-        }
     }
-    
+
 }

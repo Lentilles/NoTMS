@@ -5,5 +5,9 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
     </PropertyGroup>
+
+    <ItemGroup>
+      <ProjectReference Include="..\..\BuildingBlocks\Mediator\NoTMS.Mediator.Scrutor\NoTMS.Mediator.Scrutor.csproj" />
+    </ItemGroup>
     
 </Project>

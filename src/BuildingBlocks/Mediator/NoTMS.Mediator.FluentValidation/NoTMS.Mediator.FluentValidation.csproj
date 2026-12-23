@@ -6,6 +6,6 @@
     </PropertyGroup>
     <ItemGroup>
         <ProjectReference Include="../NoTMS.Mediator.Abstraction/NoTMS.Mediator.Abstraction.csproj" />
-        <PackageReference Include="FluentValidation.DependencyInjectionExtensions" Version="12.2.0" />
+        <PackageReference Include="FluentValidation.DependencyInjectionExtensions" />
     </ItemGroup>
 </Project>

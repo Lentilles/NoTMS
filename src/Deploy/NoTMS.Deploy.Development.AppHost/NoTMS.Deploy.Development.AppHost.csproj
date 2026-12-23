@@ -9,12 +9,12 @@
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Aspire.Hosting.AppHost" Version="17.0.2" />
-        <PackageReference Include="Aspire.Hosting.Dotnet" Version="17.0.2" />
-        <PackageReference Include="Aspire.Hosting.Kafka" Version="17.0.2" />
-        <PackageReference Include="Aspire.Hosting.PostgreSQL" Version="17.0.2" />
-        <PackageReference Include="Aspire.Hosting.Redis" Version="17.0.2" />
-        <PackageReference Include="Scalar.Aspire" Version="1.7.0" />
+        <PackageReference Include="Aspire.Hosting.AppHost" />
+        <PackageReference Include="Aspire.Hosting.Dotnet" />
+        <PackageReference Include="Aspire.Hosting.Kafka" />
+        <PackageReference Include="Aspire.Hosting.PostgreSQL" />
+        <PackageReference Include="Aspire.Hosting.Redis" />
+        <PackageReference Include="Scalar.Aspire" />
     </ItemGroup>
 
     <ItemGroup>

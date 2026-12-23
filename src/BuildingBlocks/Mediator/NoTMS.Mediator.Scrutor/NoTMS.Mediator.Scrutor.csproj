@@ -6,7 +6,7 @@
     </PropertyGroup>
     <ItemGroup>
         <ProjectReference Include="../NoTMS.Mediator.Abstraction/NoTMS.Mediator.Abstraction.csproj" />
-        <PackageReference Include="Scrutor" Version="7.0.0" />
-        <PackageReference Include="Microsoft.Extensions.Logging" Version="11.0.1" />
+        <PackageReference Include="Scrutor" />
+        <PackageReference Include="Microsoft.Extensions.Logging" />
     </ItemGroup>
 </Project>

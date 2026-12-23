@@ -6,7 +6,6 @@
         <ImplicitUsings>enable</ImplicitUsings>
         <Nullable>enable</Nullable>
         <UserSecretsId>6385ee4c-e482-4906-b5ef-d9e9bd2c5453</UserSecretsId>
-        <RootNamespace>NoTMS.Deploy.Development.AppHost</RootNamespace>
     </PropertyGroup>
 
     <ItemGroup>

@@ -9,7 +9,11 @@
     <ItemGroup>
         <PackageReference Include="Asp.Versioning.Http" Version="10.2.3" />
         <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" Version="10.2.1" />
+        <PackageReference Include="Grpc.AspNetCore" Version="2.85.0" />
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0"/>
+        <PackageReference Include="Microsoft.Extensions.DependencyInjection" Version="11.0.1" />
+        <PackageReference Include="Microsoft.Extensions.Options" Version="11.0.1" />
+        <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="11.0.1" />
         <PackageReference Include="Scalar.AspNetCore.Microsoft" Version="3.4.4" />
     </ItemGroup>
 
@@ -17,10 +21,15 @@
       <ProjectReference Include="..\..\..\Deploy\Development\NoTMS.Deploy.Development.ServiceDefaults\NoTMS.Deploy.Development.ServiceDefaults.csproj" />
       <ProjectReference Include="..\..\..\BuildingBlocks\WebApi\NoTMS.WebApi.Extensions\NoTMS.WebApi.Extensions.csproj" />
       <ProjectReference Include="..\..\..\Libs\NoTMS.Libraries.Result\NoTMS.Libraries.Result.csproj" />
+      <ProjectReference Include="..\NoTMS.Auth.Infrastructure\NoTMS.Auth.Infrastructure.csproj" />
     </ItemGroup>
 
     <ItemGroup>
       <Folder Include="Endpoints\" />
+      <Folder Include="Protos\" />
     </ItemGroup>
 
+    <ItemGroup>
+        <Protobuf Include="Protos/auth.proto" GrpcServices="Server" />
+    </ItemGroup>
 </Project>

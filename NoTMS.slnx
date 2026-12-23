@@ -28,6 +28,11 @@
     <Project Path="src/Services/Comments/NoTMS.Comments.Infrastructure/NoTMS.Comments.Infrastructure.csproj" />
     <Project Path="src/Services/Comments/NoTMS.Comments.WebApi/NoTMS.Comments.WebApi.csproj" />
   </Folder>
+  <Folder Name="/src/Services/Gateway/">
+    <Project Path="src/Services/NoTMS.Gateway.Application/NoTMS.Gateway.Application.csproj" />
+    <Project Path="src/Services/NoTMS.Gateway.Infrastructure/NoTMS.Gateway.Infrastructure.csproj" />
+    <Project Path="src\Services\NoTMS.Gateway.WebApi\NoTMS.Gateway.WebApi.csproj" />
+  </Folder>
   <Folder Name="/src/Services/Tenants/">
     <Project Path="src/Services/Tenants/NoTMS.Tenants.Application/NoTMS.Tenants.Application.csproj" />
     <Project Path="src/Services/Tenants/NoTMS.Tenants.Domain/NoTMS.Tenants.Domain.csproj" />

@@ -4,12 +4,12 @@ internal static class PathHelper
 {
     private const string NoTmsTag = "NoTMS";
     private const string WebApiTag = "WebApi";
-    
-    public static string GetDotnetServiceProjectPath(string projectName)
-    {
-        return System.IO.Path.Combine("..", "Services", projectName, $"{projectName}.csproj");
-    }
 
-    public static string GetNoTMSServiceProjectPath(string serviceName)
-        => GetDotnetServiceProjectPath($"{NoTmsTag}.{serviceName}.{WebApiTag}");
+    private static string GetProjectName(string serviceName) => $"{NoTmsTag}.{serviceName}.{WebApiTag}";
+    
+    public static string GetNoTmsServiceProjectPath(string serviceName)
+    {
+        return System.IO.Path.Combine("..", "..", "Services",
+            serviceName, GetProjectName(serviceName), $"{GetProjectName(serviceName)}.csproj");
+    }
 }

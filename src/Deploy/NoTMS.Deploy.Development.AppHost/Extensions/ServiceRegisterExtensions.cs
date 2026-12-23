@@ -9,11 +9,21 @@ internal static class ServiceRegisterExtensions
     {
         public IResourceBuilder<DotnetProjectResource> AddServiceWithDb(string serviceName)
         {
-            var db = builder.AddPostgres($"{serviceName}Db");
+            var db = builder
+                .AddPostgres($"{serviceName}Postgres")
+                .AddDatabase($"{serviceName}Db");
 
             return builder.AddDotnetProject(serviceName,
-                    PathHelper.GetNoTMSServiceProjectPath(serviceName))
+                    PathHelper.GetNoTmsServiceProjectPath(serviceName))
                 .WithReference(db);
         }
+        
+        
+        public IResourceBuilder<DotnetProjectResource> AddService(string serviceName)
+        {
+            return builder.AddDotnetProject(serviceName,
+                PathHelper.GetNoTmsServiceProjectPath(serviceName));
+        }
     }
+    
 }

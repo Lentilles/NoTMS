@@ -6,6 +6,9 @@ var builder = DistributedApplication.CreateBuilder(args);
 var kafka = builder.AddKafka("NoTmsBroker");
 var authRedis = builder.AddRedis("AuthRedis");
 
+
+var apiGatewayService = builder.AddService("Gateway");
+
 var authService = builder.AddServiceWithDb("Auth")
     .WithReference(authRedis)
     .WithReference(kafka);
@@ -25,10 +28,6 @@ var usersService = builder.AddServiceWithDb("Users")
 builder.AddScalarApiReference(options => options
         .WithTheme(ScalarTheme.Halloween)
         .AllowSelfSignedCertificates())
-    .WithApiReference(authService)
-    .WithApiReference(commentsService)
-    .WithApiReference(tenantsService)
-    .WithApiReference(testDocService)
-    .WithApiReference(usersService);
+    .WithApiReference(apiGatewayService);
 
 builder.Build().Run();

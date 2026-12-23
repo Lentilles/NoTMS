@@ -20,6 +20,7 @@
   </Folder>
   <Folder Name="/src/Deploy/Production/" />
   <Folder Name="/src/Libraries/">
+    <Project Path="src/Libs/NoTMS.Libraries.Exceptions/NoTMS.Libraries.Exceptions.csproj" />
     <Project Path="src/Libs/NoTMS.Libraries.Result/NoTMS.Libraries.Result.csproj" />
   </Folder>
   <Folder Name="/src/Services/" />

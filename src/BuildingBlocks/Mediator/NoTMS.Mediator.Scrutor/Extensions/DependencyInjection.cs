@@ -12,33 +12,36 @@ namespace NoTMS.Mediator.Scrutor.Extensions;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddCqrs(this IServiceCollection services, params Assembly[] assemblies)
+    extension(IServiceCollection services)
     {
-        ArgumentNullException.ThrowIfNull(assemblies);
-        if (assemblies.Length == 0)
+        public IServiceCollection AddCqrs(params Assembly[] assemblies)
         {
-            throw new ArgumentException("At least one handler assembly is required.", nameof(assemblies));
+            ArgumentNullException.ThrowIfNull(assemblies);
+            if (assemblies.Length == 0)
+            {
+                throw new ArgumentException("At least one handler assembly is required.", nameof(assemblies));
+            }
+
+            services.AddLogging();
+            services.TryAddScoped<RequestDispatcher>();
+            services.TryAddScoped<ICommandDispatcher>(provider => provider.GetRequiredService<RequestDispatcher>());
+            services.TryAddScoped<IQueryDispatcher>(provider => provider.GetRequiredService<RequestDispatcher>());
+            services.TryAddScoped(typeof(RequestPipeline<,>));
+            services.TryAddEnumerable(ServiceDescriptor.Scoped(typeof(IPipelineBehavior<,>), typeof(LoggingBehavior<,>)));
+            services.TryAddEnumerable(ServiceDescriptor.Scoped(typeof(IPipelineBehavior<,>), typeof(PerformanceBehavior<,>)));
+
+            services.Scan(scan => scan.FromAssemblies(assemblies)
+                .AddClasses(classes => classes.AssignableTo(typeof(ICommandHandler<,>)))
+                .UsingRegistrationStrategy(RegistrationStrategy.Throw)
+                .As(type => type.GetInterfaces().Where(IsCommandHandler))
+                .WithScopedLifetime()
+                .AddClasses(classes => classes.AssignableTo(typeof(IQueryHandler<,>)))
+                .UsingRegistrationStrategy(RegistrationStrategy.Throw)
+                .As(type => type.GetInterfaces().Where(IsQueryHandler))
+                .WithScopedLifetime());
+
+            return services;
         }
-
-        services.AddLogging();
-        services.TryAddScoped<RequestDispatcher>();
-        services.TryAddScoped<ICommandDispatcher>(provider => provider.GetRequiredService<RequestDispatcher>());
-        services.TryAddScoped<IQueryDispatcher>(provider => provider.GetRequiredService<RequestDispatcher>());
-        services.TryAddScoped(typeof(RequestPipeline<,>));
-        services.TryAddEnumerable(ServiceDescriptor.Scoped(typeof(IPipelineBehavior<,>), typeof(LoggingBehavior<,>)));
-        services.TryAddEnumerable(ServiceDescriptor.Scoped(typeof(IPipelineBehavior<,>), typeof(PerformanceBehavior<,>)));
-
-        services.Scan(scan => scan.FromAssemblies(assemblies)
-            .AddClasses(classes => classes.AssignableTo(typeof(ICommandHandler<,>)))
-            .UsingRegistrationStrategy(RegistrationStrategy.Throw)
-            .As(type => type.GetInterfaces().Where(IsCommandHandler))
-            .WithScopedLifetime()
-            .AddClasses(classes => classes.AssignableTo(typeof(IQueryHandler<,>)))
-            .UsingRegistrationStrategy(RegistrationStrategy.Throw)
-            .As(type => type.GetInterfaces().Where(IsQueryHandler))
-            .WithScopedLifetime());
-
-        return services;
     }
 
     private static bool IsCommandHandler(Type type) => type.IsGenericType && type.GetGenericTypeDefinition() == typeof(ICommandHandler<,>);

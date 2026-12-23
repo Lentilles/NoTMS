@@ -1,6 +1,11 @@
 <Solution>
   <Folder Name="/src/" />
   <Folder Name="/src/BuildingBlocks/" />
+  <Folder Name="/src/BuildingBlocks/Mediator/">
+    <Project Path="src/BuildingBlocks/Mediator/NoTMS.Mediator.Abstraction/NoTMS.Mediator.Abstraction.csproj" />
+    <Project Path="src/BuildingBlocks/Mediator/NoTMS.Mediator.FluentValidation/NoTMS.Mediator.FluentValidation.csproj" />
+    <Project Path="src/BuildingBlocks/Mediator/NoTMS.Mediator.Scrutor/NoTMS.Mediator.Scrutor.csproj" />
+  </Folder>
   <Folder Name="/src/BuildingBlocks/Messaging/">
     <Project Path="src/BuildingBlocks/Messaging/NoTMS.Messaging.Abstraction/NoTMS.Messaging.Abstraction.csproj" />
     <Project Path="src/BuildingBlocks/Messaging/NoTMS.Messaging.Kafka/NoTMS.Messaging.Kafka.csproj" />

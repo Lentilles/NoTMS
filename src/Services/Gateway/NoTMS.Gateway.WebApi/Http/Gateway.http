@@ -1,0 +1,29 @@
+# Служебные маршруты доступны в Development.
+@host = https://localhost:7083
+
+### Проверка работоспособности
+GET {{host}}/health
+
+> {%
+    client.test("Проверка работоспособности", function () {
+        client.assert(response.status === 200, "Ожидался 200, получен " + response.status);
+    });
+%}
+
+### Проверка активности
+GET {{host}}/alive
+
+> {%
+    client.test("Проверка активности", function () {
+        client.assert(response.status === 200, "Ожидался 200, получен " + response.status);
+    });
+%}
+
+### Спецификация OpenAPI
+GET {{host}}/openapi/v1.json
+
+> {%
+    client.test("Спецификация OpenAPI", function () {
+        client.assert(response.status === 200, "Ожидался 200, получен " + response.status);
+    });
+%}

@@ -15,7 +15,7 @@ public sealed partial class PerformanceBehavior<TRequest, TResult>(ILogger<Perfo
             return await nextBehavior(cancellationToken);
         }
 
-        var started = Stopwatch.GetTimestamp();
+        long started = Stopwatch.GetTimestamp();
         try
         {
             return await nextBehavior(cancellationToken);

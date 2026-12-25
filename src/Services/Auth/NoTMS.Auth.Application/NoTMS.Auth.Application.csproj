@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+    <PropertyGroup>
+        <TargetFramework>net11.0</TargetFramework>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="../NoTMS.Auth.Validation/NoTMS.Auth.Validation.csproj" />
+        <ProjectReference Include="../../../BuildingBlocks/Mediator/NoTMS.Mediator.Abstraction/NoTMS.Mediator.Abstraction.csproj" />
+        <ProjectReference Include="../../../Libs/NoTMS.Libraries.Result/NoTMS.Libraries.Result.csproj" />
+    </ItemGroup>
+
+    <ItemGroup>
+      <PackageReference Include="JetBrains.Annotations" />
+    </ItemGroup>
+</Project>

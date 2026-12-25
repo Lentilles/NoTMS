@@ -1,32 +1,22 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
-
     <PropertyGroup>
         <TargetFramework>net11.0</TargetFramework>
-        <Nullable>enable</Nullable>
         <ImplicitUsings>enable</ImplicitUsings>
+        <Nullable>enable</Nullable>
+        <UserSecretsId>NoTMS.Auth.WebApi</UserSecretsId>
     </PropertyGroup>
 
     <ItemGroup>
-        <PackageReference Include="Asp.Versioning.Http" />
-        <PackageReference Include="Asp.Versioning.Mvc.ApiExplorer" />
-        <PackageReference Include="Grpc.AspNetCore" />
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
-        <PackageReference Include="Scalar.AspNetCore.Microsoft" />
+        <PackageReference Include="Grpc.AspNetCore.Server" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Design" PrivateAssets="all" />
     </ItemGroup>
 
     <ItemGroup>
-      <ProjectReference Include="..\..\..\Deploy\Development\NoTMS.Deploy.Development.ServiceDefaults\NoTMS.Deploy.Development.ServiceDefaults.csproj" />
-      <ProjectReference Include="..\..\..\BuildingBlocks\WebApi\NoTMS.WebApi.Extensions\NoTMS.WebApi.Extensions.csproj" />
-      <ProjectReference Include="..\..\..\Libs\NoTMS.Libraries.Result\NoTMS.Libraries.Result.csproj" />
-      <ProjectReference Include="..\NoTMS.Auth.Infrastructure\NoTMS.Auth.Infrastructure.csproj" />
-    </ItemGroup>
-
-    <ItemGroup>
-      <Folder Include="Endpoints\" />
-      <Folder Include="Protos\" />
-    </ItemGroup>
-
-    <ItemGroup>
-        <Protobuf Include="Protos/auth.proto" GrpcServices="Server" />
+        <ProjectReference Include="../../../Deploy/Development/NoTMS.Deploy.Development.ServiceDefaults/NoTMS.Deploy.Development.ServiceDefaults.csproj" />
+        <ProjectReference Include="../../../BuildingBlocks/Mediator/NoTMS.Mediator.Scrutor/NoTMS.Mediator.Scrutor.csproj" />
+        <ProjectReference Include="../../../BuildingBlocks/Mediator/NoTMS.Mediator.FluentValidation/NoTMS.Mediator.FluentValidation.csproj" />
+        <ProjectReference Include="../NoTMS.Auth.Application/NoTMS.Auth.Application.csproj" />
+        <ProjectReference Include="../NoTMS.Auth.Contracts/NoTMS.Auth.Contracts.csproj" />
+        <ProjectReference Include="../NoTMS.Auth.Infrastructure/NoTMS.Auth.Infrastructure.csproj" />
     </ItemGroup>
 </Project>

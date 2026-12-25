@@ -14,7 +14,7 @@ public sealed partial class LoggingBehavior<TRequest, TResult>(ILogger<LoggingBe
             return await nextBehavior(cancellationToken);
         }
 
-        var requestType = typeof(TRequest).FullName;
+        string? requestType = typeof(TRequest).FullName;
         LogRequestStarted(requestType);
         try
         {

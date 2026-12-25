@@ -31,11 +31,11 @@ public static class DependencyInjection
             services.TryAddEnumerable(ServiceDescriptor.Scoped(typeof(IPipelineBehavior<,>), typeof(PerformanceBehavior<,>)));
 
             services.Scan(scan => scan.FromAssemblies(assemblies)
-                .AddClasses(classes => classes.AssignableTo(typeof(ICommandHandler<,>)))
+                .AddClasses(classes => classes.AssignableTo(typeof(ICommandHandler<,>)), publicOnly: false)
                 .UsingRegistrationStrategy(RegistrationStrategy.Throw)
                 .As(type => type.GetInterfaces().Where(IsCommandHandler))
                 .WithScopedLifetime()
-                .AddClasses(classes => classes.AssignableTo(typeof(IQueryHandler<,>)))
+                .AddClasses(classes => classes.AssignableTo(typeof(IQueryHandler<,>)), publicOnly: false)
                 .UsingRegistrationStrategy(RegistrationStrategy.Throw)
                 .As(type => type.GetInterfaces().Where(IsQueryHandler))
                 .WithScopedLifetime());

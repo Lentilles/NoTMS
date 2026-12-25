@@ -1,4 +1,7 @@
 using Asp.Versioning;
+using Microsoft.AspNetCore.Builder;
+using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Hosting;
 using NoTMS.WebApi.Extensions.Contracts;
 using NoTMS.WebApi.Extensions.Extensions.DependencyInjection;
 using NoTMS.Deploy.Development.ServiceDefaults;
@@ -20,7 +23,7 @@ if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
 }
-        
+
 var versionSet = app.NewApiVersionSet()
     .HasApiVersion(new ApiVersion(EndpointVersion.V1.Number))
     .ReportApiVersions()
@@ -30,5 +33,5 @@ app.MapEndpoints(app.MapVersionedGroup(versionSet));
 
 app.UseHttpsRedirection();
 app.UseAuthorization();
-        
+
 app.Run();

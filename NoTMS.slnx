@@ -30,7 +30,10 @@
   </Folder>
   <Folder Name="/src/Services/" />
   <Folder Name="/src/Services/Auth/">
+    <Project Path="src/Services/Auth/NoTMS.Auth.Application/NoTMS.Auth.Application.csproj" />
+    <Project Path="src/Services/Auth/NoTMS.Auth.Contracts/NoTMS.Auth.Contracts.csproj" />
     <Project Path="src/Services/Auth/NoTMS.Auth.Infrastructure/NoTMS.Auth.Infrastructure.csproj" />
+    <Project Path="src/Services/Auth/NoTMS.Auth.Validation/NoTMS.Auth.Validation.csproj" />
     <Project Path="src\Services\Auth\NoTMS.Auth.WebApi\NoTMS.Auth.WebApi.csproj" />
   </Folder>
   <Folder Name="/src/Services/Comments/">
@@ -40,9 +43,9 @@
     <Project Path="src/Services/Comments/NoTMS.Comments.WebApi/NoTMS.Comments.WebApi.csproj" />
   </Folder>
   <Folder Name="/src/Services/Gateway/">
-    <Project Path="src/Services/NoTMS.Gateway.Application/NoTMS.Gateway.Application.csproj" />
-    <Project Path="src/Services/NoTMS.Gateway.Infrastructure/NoTMS.Gateway.Infrastructure.csproj" />
-    <Project Path="src\Services\NoTMS.Gateway.WebApi\NoTMS.Gateway.WebApi.csproj" />
+    <Project Path="src/Services/Gateway/NoTMS.Gateway.Application/NoTMS.Gateway.Application.csproj" />
+    <Project Path="src/Services/Gateway/NoTMS.Gateway.Infrastructure/NoTMS.Gateway.Infrastructure.csproj" />
+    <Project Path="src/Services/Gateway/NoTMS.Gateway.WebApi/NoTMS.Gateway.WebApi.csproj" />
   </Folder>
   <Folder Name="/src/Services/Tenants/">
     <Project Path="src/Services/Tenants/NoTMS.Tenants.Application/NoTMS.Tenants.Application.csproj" />
@@ -65,5 +68,6 @@
   <Folder Name="/src/SharedRuntimes/">
     <Project Path="src/Runtimes/NoTMS.Runtimes.Migrator/NoTMS.Runtimes.Migrator.csproj" />
   </Folder>
+  <!-- //TODO: Включить NoTMS.Login.IntegrationTests в решение, чтобы dotnet test NoTMS.slnx запускал тесты авторизации. -->
   <Folder Name="/tests/" />
 </Solution>

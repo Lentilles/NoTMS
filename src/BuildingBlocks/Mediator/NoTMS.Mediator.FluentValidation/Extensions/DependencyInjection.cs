@@ -13,7 +13,9 @@ public static class DependencyInjection
     {
         ArgumentNullException.ThrowIfNull(assemblies);
         if (assemblies.Length == 0)
+        {
             throw new ArgumentException("At least one validator assembly is required.", nameof(assemblies));
+        }
 
         services.TryAddEnumerable(ServiceDescriptor.Scoped(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>)));
         services.AddValidatorsFromAssemblies(assemblies, includeInternalTypes: true);

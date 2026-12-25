@@ -7,15 +7,14 @@ internal static class ServiceRegisterExtensions
 {
     extension(IDistributedApplicationBuilder builder)
     {
-        public IResourceBuilder<DotnetProjectResource> AddServiceWithDb(string serviceName)
+        public IResourceBuilder<DotnetProjectResource> AddServiceWithDb(string serviceName, bool waitForDatabase = false)
         {
             var db = builder
                 .AddPostgres($"{serviceName}Postgres")
                 .AddDatabase($"{serviceName}Db");
 
-            return builder.AddDotnetProject(serviceName,
-                    PathHelper.GetNoTmsServiceProjectPath(serviceName))
-                .WithReference(db);
+            var service = builder.AddService(serviceName).WithReference(db);
+            return waitForDatabase ? service.WaitFor(db) : service;
         }
 
 

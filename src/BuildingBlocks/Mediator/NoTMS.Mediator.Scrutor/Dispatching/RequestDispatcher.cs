@@ -22,9 +22,9 @@ public sealed class RequestDispatcher(IServiceProvider services) : ICommandDispa
 
     private abstract class CommandInvoker<TResult>
     {
-        private static readonly ConcurrentDictionary<Type, CommandInvoker<TResult>> Cache = new();
+        private static readonly ConcurrentDictionary<Type, CommandInvoker<TResult>> s_cache = new();
 
-        public static CommandInvoker<TResult> Get(Type type) => Cache.GetOrAdd(type, static requestType =>
+        public static CommandInvoker<TResult> Get(Type type) => s_cache.GetOrAdd(type, static requestType =>
             (CommandInvoker<TResult>)Activator.CreateInstance(typeof(CommandInvoker<,>).MakeGenericType(requestType, typeof(TResult)))!);
 
         public abstract Task<TResult> Invoke(IServiceProvider services, ICommand<TResult> command, CancellationToken cancellationToken);
@@ -43,9 +43,9 @@ public sealed class RequestDispatcher(IServiceProvider services) : ICommandDispa
 
     private abstract class QueryInvoker<TResult>
     {
-        private static readonly ConcurrentDictionary<Type, QueryInvoker<TResult>> Cache = new();
+        private static readonly ConcurrentDictionary<Type, QueryInvoker<TResult>> s_cache = new();
 
-        public static QueryInvoker<TResult> Get(Type type) => Cache.GetOrAdd(type, static requestType =>
+        public static QueryInvoker<TResult> Get(Type type) => s_cache.GetOrAdd(type, static requestType =>
             (QueryInvoker<TResult>)Activator.CreateInstance(typeof(QueryInvoker<,>).MakeGenericType(requestType, typeof(TResult)))!);
 
         public abstract Task<TResult> Invoke(IServiceProvider services, IQuery<TResult> query, CancellationToken cancellationToken);

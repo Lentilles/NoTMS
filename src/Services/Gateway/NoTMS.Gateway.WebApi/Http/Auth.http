@@ -1,0 +1,115 @@
+# Запускайте сверху вниз. Повторная регистрация того же адреса возвращает 202.
+@auth = https://localhost:7083/v1/auth
+@email = notms-local@example.org
+@password = Only-for-tests-42!
+
+### Регистрация
+POST {{auth}}/register
+Content-Type: application/json
+
+{
+  "firstName": "Анна",
+  "lastName": "Иванова",
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+> {%
+    client.test("Регистрация", function () {
+        client.assert(response.status === 202, "Ожидался 202, получен " + response.status);
+    });
+%}
+
+### Вход
+POST {{auth}}/login
+Content-Type: application/json
+
+{
+  "email": "{{email}}",
+  "password": "{{password}}"
+}
+
+> {%
+    client.test("Вход", function () {
+        client.assert(response.status === 200, "Ожидался 200, получен " + response.status);
+        client.assert(!!response.body.accessToken && !!response.body.refreshToken, "Нет пары токенов");
+        client.global.set("notmsAccess", response.body.accessToken);
+        client.global.set("notmsRefresh", response.body.refreshToken);
+    });
+%}
+
+### Текущий пользователь
+GET {{auth}}/me
+Authorization: Bearer {{notmsAccess}}
+
+> {%
+    client.test("Текущий пользователь", function () {
+        client.assert(response.status === 200, "Ожидался 200, получен " + response.status);
+        client.assert(!!response.body.userId && !!response.body.sessionId, "Нет данных сессии");
+    });
+%}
+
+### Обновление сессии
+POST {{auth}}/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "{{notmsRefresh}}"
+}
+
+> {%
+    client.test("Обновление сессии", function () {
+        client.assert(response.status === 200, "Ожидался 200, получен " + response.status);
+        client.global.set("notmsOldAccess", client.global.get("notmsAccess"));
+        client.assert(!!response.body.accessToken && !!response.body.refreshToken, "Нет пары токенов");
+        client.global.set("notmsAccess", response.body.accessToken);
+        client.global.set("notmsRefresh", response.body.refreshToken);
+    });
+%}
+
+### Старый токен больше не действует
+GET {{auth}}/me
+Authorization: Bearer {{notmsOldAccess}}
+
+> {%
+    client.test("Старый токен больше не действует", function () {
+        client.assert(response.status === 401, "Ожидался 401, получен " + response.status);
+        client.global.clear("notmsOldAccess");
+    });
+%}
+
+### Доступ с новым токеном
+GET {{auth}}/me
+Authorization: Bearer {{notmsAccess}}
+
+> {%
+    client.test("Доступ с новым токеном", function () {
+        client.assert(response.status === 200, "Ожидался 200, получен " + response.status);
+    });
+%}
+
+### Выход
+POST {{auth}}/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "{{notmsRefresh}}"
+}
+
+> {%
+    client.test("Выход", function () {
+        client.assert(response.status === 204, "Ожидался 204, получен " + response.status);
+        client.global.clear("notmsRefresh");
+    });
+%}
+
+### После выхода доступ закрыт
+GET {{auth}}/me
+Authorization: Bearer {{notmsAccess}}
+
+> {%
+    client.test("После выхода доступ закрыт", function () {
+        client.assert(response.status === 401, "Ожидался 401, получен " + response.status);
+        client.global.clear("notmsAccess");
+    });
+%}

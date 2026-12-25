@@ -4,14 +4,13 @@ using Scalar.Aspire;
 var builder = DistributedApplication.CreateBuilder(args);
 
 var kafka = builder.AddKafka("NoTmsBroker");
-var authRedis = builder.AddRedis("AuthRedis");
 
-
-var apiGatewayService = builder.AddService("Gateway");
-
-var authService = builder.AddServiceWithDb("Auth")
-    .WithReference(authRedis)
+var authService = builder.AddServiceWithDb("Auth", waitForDatabase: true)
     .WithReference(kafka);
+
+var apiGatewayService = builder.AddService("Gateway")
+    .WithReference(authService)
+    .WaitFor(authService);
 
 var commentsService = builder.AddServiceWithDb("Comments")
     .WithReference(kafka);

@@ -18,7 +18,9 @@ public sealed class ValidationBehavior<TRequest, TResult>(IEnumerable<IValidator
         }
 
         if (failures.Count > 0)
+        {
             throw new ValidationException(failures);
+        }
 
         return await nextBehavior(cancellationToken);
     }

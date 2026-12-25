@@ -1,0 +1,100 @@
+# Запросы независимы, вход не требуется.
+@auth = https://localhost:7083/v1/auth
+
+### Регистрация со слабым паролем
+POST {{auth}}/register
+Content-Type: application/json
+
+{
+  "firstName": "Анна",
+  "lastName": "Иванова",
+  "email": "notms-local@example.org",
+  "password": "weak"
+}
+
+> {%
+    client.test("Регистрация со слабым паролем", function () {
+        client.assert(response.status === 422, "Ожидался 422, получен " + response.status);
+    });
+%}
+
+### Вход с некорректным email
+POST {{auth}}/login
+Content-Type: application/json
+
+{
+  "email": "invalid",
+  "password": "Only-for-tests-42!"
+}
+
+> {%
+    client.test("Вход с некорректным email", function () {
+        client.assert(response.status === 422, "Ожидался 422, получен " + response.status);
+    });
+%}
+
+### Неверные учётные данные
+POST {{auth}}/login
+Content-Type: application/json
+
+{
+  "email": "notms-local@example.org",
+  "password": "Wrong-password-42!"
+}
+
+> {%
+    client.test("Неверные учётные данные", function () {
+        client.assert(response.status === 401, "Ожидался 401, получен " + response.status);
+    });
+%}
+
+### Запрос без авторизации
+GET {{auth}}/me
+
+> {%
+    client.test("Запрос без авторизации", function () {
+        client.assert(response.status === 401, "Ожидался 401, получен " + response.status);
+    });
+%}
+
+### Неверный формат токена при обновлении
+POST {{auth}}/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "invalid"
+}
+
+> {%
+    client.test("Неверный формат токена при обновлении", function () {
+        client.assert(response.status === 422, "Ожидался 422, получен " + response.status);
+    });
+%}
+
+### Неизвестный токен корректного формата
+POST {{auth}}/refresh
+Content-Type: application/json
+
+{
+  "refreshToken": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"
+}
+
+> {%
+    client.test("Неизвестный токен корректного формата", function () {
+        client.assert(response.status === 400, "Ожидался 400, получен " + response.status);
+    });
+%}
+
+### Неверный формат токена при выходе
+POST {{auth}}/logout
+Content-Type: application/json
+
+{
+  "refreshToken": "invalid"
+}
+
+> {%
+    client.test("Неверный формат токена при выходе", function () {
+        client.assert(response.status === 422, "Ожидался 422, получен " + response.status);
+    });
+%}

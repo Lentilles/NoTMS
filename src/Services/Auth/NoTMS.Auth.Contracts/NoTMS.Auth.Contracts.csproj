@@ -16,4 +16,9 @@
         <Protobuf Include="Protos/**/*.proto" GrpcServices="Both" />
     </ItemGroup>
 
+    <ItemGroup>
+      <ProjectReference Include="..\..\..\BuildingBlocks\Messaging\NoTMS.Messaging.Abstraction\NoTMS.Messaging.Abstraction.csproj" />
+      <ProjectReference Include="..\..\..\BuildingBlocks\Messaging\NoTMS.Messaging.Kafka\NoTMS.Messaging.Kafka.csproj" />
+    </ItemGroup>
+
 </Project>

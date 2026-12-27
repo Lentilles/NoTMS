@@ -25,6 +25,7 @@ public static class AuthApi
         builder.Services.AddScoped<IValidator<LoginCommand>, LoginValidator<LoginCommand>>();
         builder.Services.AddScoped<IValidator<RegisterCommand>, RegisterValidator<RegisterCommand>>();
         builder.Services.AddAuthInfrastructure(builder.Configuration);
+        builder.Services.AddMessaging(builder.Configuration);
     }
 
     public static void MapAuthApi(this WebApplication app) => app.MapGrpcService<AuthGrpcService>();

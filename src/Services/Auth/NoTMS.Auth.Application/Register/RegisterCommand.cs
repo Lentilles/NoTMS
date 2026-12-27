@@ -1,3 +1,6 @@
+using BuildingBlocks.Messaging.Abstraction.Events;
+using JetBrains.Annotations;
+using NoTMS.Auth.Contracts.Events;
 using NoTMS.Auth.Validation.Register;
 using NoTMS.Mediator.Abstraction.Handlers;
 using NoTMS.Mediator.Abstraction.Requests;
@@ -15,14 +18,25 @@ public interface IUserRegistration
     Task<bool> RegisterAsync(RegisterCommand request, CancellationToken cancellationToken);
 }
 
-internal sealed class RegisterCommandHandler(IUserRegistration registration)
+[UsedImplicitly]
+internal sealed class RegisterCommandHandler(IUserRegistration registration, IIntegrationEventPublisher eventPublisher)
     : ICommandHandler<RegisterCommand, bool>
 {
-    public Task<bool> HandleAsync(RegisterCommand request, CancellationToken cancellationToken)
-        => registration.RegisterAsync(request with
+    public async Task<bool> HandleAsync(RegisterCommand request, CancellationToken cancellationToken)
+    {
+        bool isRegistered = await registration.RegisterAsync(
+            request with
+            {
+                FirstName = request.FirstName.Trim(),
+                LastName = request.LastName.Trim(),
+                Email = request.Email.Trim()
+            }, cancellationToken);
+
+        if (isRegistered)
         {
-            FirstName = request.FirstName.Trim(),
-            LastName = request.LastName.Trim(),
-            Email = request.Email.Trim()
-        }, cancellationToken);
+            eventPublisher.Publish(new UserRegisteredEvent())
+        }
+
+        return isRegistered;
+    }
 }

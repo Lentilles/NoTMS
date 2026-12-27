@@ -11,6 +11,12 @@ using Npgsql;
 namespace NoTMS.Auth.Infrastructure.Identity;
 
 internal sealed class IdentityUserRegistration(
+    AuthDbContext db,
+    UserManager<IdentityUser> users,
+    IIntegrationEventPublisher publisher,
+    IDbContextOutbox<AuthDbContext> outbox) : IUserRegistration
+
+internal sealed class IdentityUserRegistration(
     AuthDbContext db, UserManager<IdentityUser> users) : IUserRegistration
 {
     public async Task<bool> RegisterAsync(RegisterCommand request, CancellationToken cancellationToken)

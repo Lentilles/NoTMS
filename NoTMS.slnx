@@ -14,6 +14,7 @@
   <Folder Name="/src/BuildingBlocks/Messaging/">
     <Project Path="src/BuildingBlocks/Messaging/NoTMS.Messaging.Abstraction/NoTMS.Messaging.Abstraction.csproj" />
     <Project Path="src/BuildingBlocks/Messaging/NoTMS.Messaging.Kafka/NoTMS.Messaging.Kafka.csproj" />
+    <Project Path="src/BuildingBlocks/Messaging/NoTMS.Messaging.Postgres/NoTMS.Messaging.Postgres.csproj" />
   </Folder>
   <Folder Name="/src/BuildingBlocks/WebApi/">
     <Project Path="src/BuildingBlocks/WebApi/NoTMS.WebApi.Extensions/NoTMS.WebApi.Extensions.csproj" />

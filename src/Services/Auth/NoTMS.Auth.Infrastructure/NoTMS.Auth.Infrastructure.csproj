@@ -10,9 +10,12 @@
         <FrameworkReference Include="Microsoft.AspNetCore.App" />
         <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" />
         <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+        <PackageReference Include="WolverineFx.EntityFrameworkCore" />
     </ItemGroup>
 
     <ItemGroup>
         <ProjectReference Include="../NoTMS.Auth.Application/NoTMS.Auth.Application.csproj" />
+        <ProjectReference Include="..\..\..\BuildingBlocks\Messaging\NoTMS.Messaging.Kafka\NoTMS.Messaging.Kafka.csproj" />
+        <ProjectReference Include="..\..\..\BuildingBlocks\Messaging\NoTMS.Messaging.Postgres\NoTMS.Messaging.Postgres.csproj" />
     </ItemGroup>
 </Project>

@@ -45,9 +45,10 @@ internal sealed class OpaqueSessionStore(
         }
 
         string hash = Hash(accessToken);
-        var active = await FindActiveAsync(db.RefreshSessions.Where(s => s.AccessTokenHash == hash), cancellationToken);
-        if (active is null ||
-            active.Session.AccessExpiresAt is not { } expiresAt || expiresAt <= clock.GetUtcNow())
+        var active = await FindSessionAsync(db.RefreshSessions.Where(s => s.AccessTokenHash == hash), cancellationToken);
+        var now = clock.GetUtcNow();
+        if (active is null || active.Session.ExpiresAt <= now ||
+            active.Session.AccessExpiresAt is not { } expiresAt || expiresAt <= now)
         {
             return null;
         }
@@ -55,9 +56,9 @@ internal sealed class OpaqueSessionStore(
         return new AuthenticatedUser(active.Session.UserId, active.Session.SessionId, active.Roles);
     }
 
-    private sealed record ActiveSession(RefreshSession Session, string[] Roles);
+    private sealed record SessionWithRoles(RefreshSession Session, string[] Roles);
 
-    private async Task<ActiveSession?> FindActiveAsync(
+    private async Task<SessionWithRoles?> FindSessionAsync(
         IQueryable<RefreshSession> sessions, CancellationToken cancellationToken)
     {
         var current = await (from session in sessions.AsNoTracking()
@@ -75,53 +76,63 @@ internal sealed class OpaqueSessionStore(
                                           select role.Name!).ToArray()
                              }).SingleOrDefaultAsync(cancellationToken);
 
-        var now = clock.GetUtcNow();
-        if (current is null || current.Session.ExpiresAt <= now || current.LockoutEnabled && current.LockoutEnd > now)
+        if (current is null || current.LockoutEnabled && current.LockoutEnd > clock.GetUtcNow())
         {
             return null;
         }
 
-        return new ActiveSession(current.Session, current.Roles);
+        return new SessionWithRoles(current.Session, current.Roles);
     }
 
-    public async Task<AuthSession?> RefreshAsync(string refreshToken, CancellationToken cancellationToken)
+    public async Task<RefreshResult> RefreshAsync(string refreshToken, CancellationToken cancellationToken)
     {
         if (refreshToken.Length != TokenLength)
         {
-            return null;
+            return new InvalidRefreshToken();
         }
 
         string hash = Hash(refreshToken);
-        var active = await FindActiveAsync(db.RefreshSessions.Where(s => s.TokenHash == hash), cancellationToken);
-        if (active is not null)
+        var active = await FindSessionAsync(db.RefreshSessions.Where(s => s.TokenHash == hash), cancellationToken);
+        if (active is null)
         {
-            await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
-            var pair = new AuthSession(NewToken(), NewToken());
-            var now = clock.GetUtcNow();
-
-            int updated = await db.RefreshSessions
-                .Where(s => s.SessionId == active.Session.SessionId && s.TokenHash == hash)
-                .ExecuteUpdateAsync(setters => setters
-                    .SetProperty(s => s.TokenHash, Hash(pair.RefreshToken))
-                    .SetProperty(s => s.AccessTokenHash, Hash(pair.AccessToken))
-                    .SetProperty(s => s.AccessExpiresAt, now + settings.AccessLifetime), cancellationToken);
-
-            if (updated == 1)
-            {
-                db.UsedRefreshTokens.Add(new UsedRefreshToken
-                {
-                    SessionId = active.Session.SessionId,
-                    TokenHash = hash
-                });
-                await db.SaveChangesAsync(cancellationToken);
-                await transaction.CommitAsync(cancellationToken);
-                return pair;
-            }
+            return await RevokeByUsedTokenAsync(hash, cancellationToken)
+                ? new RefreshTokenReused()
+                : new InvalidRefreshToken();
         }
 
-        // A concurrent rotation may have consumed the token while our update was waiting.
-        await RevokeByUsedTokenAsync(hash, cancellationToken);
-        return null;
+        if (active.Session.ExpiresAt <= clock.GetUtcNow())
+        {
+            return new RefreshTokenExpired();
+        }
+
+        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        var pair = new AuthSession(NewToken(), NewToken());
+        var now = clock.GetUtcNow();
+
+        int updated = await db.RefreshSessions
+            .Where(s => s.SessionId == active.Session.SessionId && s.TokenHash == hash)
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(s => s.TokenHash, Hash(pair.RefreshToken))
+                .SetProperty(s => s.AccessTokenHash, Hash(pair.AccessToken))
+                .SetProperty(s => s.AccessExpiresAt, now + settings.AccessLifetime), cancellationToken);
+
+        if (updated != 1)
+        {
+            return await RevokeByUsedTokenAsync(hash, cancellationToken)
+                ? new RefreshTokenReused()
+                : new InvalidRefreshToken();
+        }
+
+        db.UsedRefreshTokens.Add(new UsedRefreshToken
+        {
+            SessionId = active.Session.SessionId,
+            TokenHash = hash
+        });
+        await db.SaveChangesAsync(cancellationToken);
+        await transaction.CommitAsync(cancellationToken);
+
+        return pair;
+
     }
 
     public async Task<bool> RevokeAsync(string refreshToken, CancellationToken cancellationToken)

@@ -14,9 +14,12 @@ using NoTMS.Auth.Contracts.Topics;
 using NoTMS.Auth.Infrastructure.Data;
 using NoTMS.Auth.Infrastructure.Identity;
 using NoTMS.Auth.Infrastructure.Sessions;
+using NoTMS.Mediator.Abstraction.Pipeline;
 using NoTMS.Messaging.Kafka.Events;
 using NoTMS.Messaging.Kafka.Extensions;
 using NoTMS.Messaging.Postgres.Extensions;
+using NoTMS.Persistence.EntityFrameworkCore;
+using NoTMS.Persistence.EntityFrameworkCore.Behaviors;
 using Wolverine;
 using Wolverine.EntityFrameworkCore;
 using Wolverine.Kafka;
@@ -29,8 +32,10 @@ public static class DependencyInjection
     {
         public IServiceCollection AddAuthInfrastructure(IConfiguration configuration)
         {
-            services.AddDbContext<AuthDbContext>(options =>
-                options.UseNpgsql(configuration.GetDbConnectionString()));
+            services.AddDbContextWithWolverineIntegration<AuthDbContext>(
+                options => options.UseNpgsql(configuration.GetDbConnectionString()), "wolverine");
+            services.AddScoped<IUnitOfWork, AuthUnitOfWork>();
+            services.AddScoped(typeof(IPipelineBehavior<,>), typeof(TransactionBehavior<,>));
 
             services.AddAuthentication();
             services.AddIdentityCore<IdentityUser>(options => options.User.RequireUniqueEmail = true)

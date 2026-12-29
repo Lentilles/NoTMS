@@ -5,8 +5,8 @@ using NoTMS.Auth.Application.Login;
 using NoTMS.Auth.Application.Register;
 using NoTMS.Auth.Application.Sessions;
 using NoTMS.Auth.Contracts.Grpc.V1;
+using NoTMS.Libraries.Exceptions;
 using NoTMS.Mediator.Abstraction.Dispatcher;
-using Result;
 
 namespace NoTMS.Auth.WebApi.Services;
 
@@ -16,10 +16,14 @@ internal sealed class AuthGrpcService(ICommandDispatcher commands, IQueryDispatc
     public override async Task<Empty> Register(RegisterRequest request, ServerCallContext context)
     {
         var command = new RegisterCommand(request.FirstName, request.LastName, request.Email, request.Password);
-        var accepted = await commands.SendAsync(command, context.CancellationToken);
-        return accepted
-            ? new Empty()
-            : throw new RpcException(new Status(StatusCode.InvalidArgument, "Invalid registration."));
+        var result = await commands.SendAsync(command, context.CancellationToken);
+        return result switch
+        {
+            UserRegistered or UserAlreadyExists => new Empty(),
+            UserRegistrationFailed =>
+                throw new RpcException(new Status(StatusCode.InvalidArgument, "Invalid registration.")),
+            null => throw UninitializedUnionException.For<UserRegistrationResult>()
+        };
     }
 
     public override async Task<Session> Login(LoginRequest request, ServerCallContext context)
@@ -30,8 +34,8 @@ internal sealed class AuthGrpcService(ICommandDispatcher commands, IQueryDispatc
         return result switch
         {
             AuthSession session => ToResponse(session),
-            UnauthorizedError => throw Unauthenticated(),
-            _ => throw new RpcException(new Status(StatusCode.Internal, "Login failed."))
+            InvalidCredentials or UserBlocked => throw Unauthenticated(),
+            null => throw UninitializedUnionException.For<LoginResult>()
         };
     }
 
@@ -50,9 +54,13 @@ internal sealed class AuthGrpcService(ICommandDispatcher commands, IQueryDispatc
 
     public override async Task<Session> Refresh(RefreshRequest request, ServerCallContext context)
     {
-        var session = await commands.SendAsync(new RefreshCommand(request.RefreshToken), context.CancellationToken)
-            ?? throw Unauthenticated();
-        return ToResponse(session);
+        var result = await commands.SendAsync(new RefreshCommand(request.RefreshToken), context.CancellationToken);
+        return result switch
+        {
+            AuthSession session => ToResponse(session),
+            InvalidRefreshToken or RefreshTokenExpired or RefreshTokenReused => throw Unauthenticated(),
+            null => throw UninitializedUnionException.For<RefreshResult>()
+        };
     }
 
     public override async Task<Empty> Logout(LogoutRequest request, ServerCallContext context)

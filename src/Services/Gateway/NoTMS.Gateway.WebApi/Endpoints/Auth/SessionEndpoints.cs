@@ -1,14 +1,15 @@
 using System.Security.Claims;
+using JetBrains.Annotations;
 using NoTMS.Gateway.Application.Auth;
 using NoTMS.Gateway.Application.Auth.Logout;
 using NoTMS.Gateway.Application.Auth.Refresh;
+using NoTMS.Libraries.Exceptions;
 using NoTMS.Mediator.Abstraction.Dispatcher;
 using NoTMS.WebApi.Extensions.Contracts;
-using NoTMS.WebApi.Extensions.Extensions.Result;
-using Result;
 
 namespace NoTMS.Gateway.WebApi.Endpoints.Auth;
 
+[UsedImplicitly]
 internal sealed class SessionEndpoints : IEndpoint
 {
     public void MapEndpoint(IEndpointRouteBuilder app)
@@ -49,14 +50,15 @@ internal sealed class SessionEndpoints : IEndpoint
         }
 
         var result = await dispatcher.SendAsync(request, cancellationToken);
-        if (result is AuthSession session)
+        return result switch
         {
-            return TypedResults.Ok(session);
-        }
-
-        return result is UnauthorizedError
-            ? Results.Problem(statusCode: StatusCodes.Status400BadRequest)
-            : Results.Problem(statusCode: (int?)result.GetCodeFromError());
+            AuthSession session => TypedResults.Ok(session),
+            InvalidRefreshToken => Results.Problem(statusCode: StatusCodes.Status400BadRequest),
+            InvalidAuthRequest => Results.Problem(statusCode: StatusCodes.Status422UnprocessableEntity),
+            AccessDenied => Results.Problem(statusCode: StatusCodes.Status403Forbidden),
+            AuthResourceNotFound => Results.Problem(statusCode: StatusCodes.Status404NotFound),
+            null => throw UninitializedUnionException.For<RefreshResult>()
+        };
     }
 
     private static async Task<IResult> LogoutAsync(

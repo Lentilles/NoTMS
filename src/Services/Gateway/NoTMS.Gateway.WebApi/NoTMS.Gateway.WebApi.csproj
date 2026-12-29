@@ -7,6 +7,7 @@
     </PropertyGroup>
 
     <ItemGroup>
+        <PackageReference Include="JetBrains.Annotations" />
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
     </ItemGroup>
 
@@ -17,5 +18,6 @@
         <ProjectReference Include="../../../BuildingBlocks/Mediator/NoTMS.Mediator.Scrutor/NoTMS.Mediator.Scrutor.csproj" />
         <ProjectReference Include="../../../BuildingBlocks/Mediator/NoTMS.Mediator.FluentValidation/NoTMS.Mediator.FluentValidation.csproj" />
         <ProjectReference Include="../../../BuildingBlocks/WebApi/NoTMS.WebApi.Extensions/NoTMS.WebApi.Extensions.csproj" />
+        <ProjectReference Include="../../../Libs/NoTMS.Libraries.Exceptions/NoTMS.Libraries.Exceptions.csproj" />
     </ItemGroup>
 </Project>

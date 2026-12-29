@@ -11,6 +11,6 @@ public interface ISessionStore
 {
     Task<AuthSession> IssueAsync(VerifiedUser user, CancellationToken cancellationToken);
     Task<AuthenticatedUser?> ValidateAsync(string accessToken, CancellationToken cancellationToken);
-    Task<AuthSession?> RefreshAsync(string refreshToken, CancellationToken cancellationToken);
+    Task<RefreshResult> RefreshAsync(string refreshToken, CancellationToken cancellationToken);
     Task<bool> RevokeAsync(string refreshToken, CancellationToken cancellationToken);
 }

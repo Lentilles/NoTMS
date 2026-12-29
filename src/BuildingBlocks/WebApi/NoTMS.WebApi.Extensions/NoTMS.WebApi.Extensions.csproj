@@ -17,9 +17,4 @@
         <PackageReference Include="Microsoft.AspNetCore.OpenApi" />
     </ItemGroup>
 
-    <ItemGroup>
-        <ProjectReference Include="..\..\..\Libs\NoTMS.Libraries.Exceptions\NoTMS.Libraries.Exceptions.csproj" />
-        <ProjectReference Include="..\..\..\Libs\NoTMS.Libraries.Result\NoTMS.Libraries.Result.csproj" />
-    </ItemGroup>
-
 </Project>

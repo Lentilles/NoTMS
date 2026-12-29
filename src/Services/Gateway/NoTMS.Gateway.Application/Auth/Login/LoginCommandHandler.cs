@@ -1,11 +1,12 @@
+using JetBrains.Annotations;
 using NoTMS.Mediator.Abstraction.Handlers;
-using Result;
 
 namespace NoTMS.Gateway.Application.Auth.Login;
 
+[UsedImplicitly]
 internal sealed class LoginCommandHandler(IAuthClient client)
-    : ICommandHandler<LoginCommand, Result<AuthSession>>
+    : ICommandHandler<LoginCommand, LoginResult>
 {
-    public Task<Result<AuthSession>> HandleAsync(LoginCommand request, CancellationToken cancellationToken)
+    public Task<LoginResult> HandleAsync(LoginCommand request, CancellationToken cancellationToken)
         => client.LoginAsync(request.Email.Trim(), request.Password, cancellationToken);
 }

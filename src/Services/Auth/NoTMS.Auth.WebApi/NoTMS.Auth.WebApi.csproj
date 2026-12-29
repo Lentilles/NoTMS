@@ -18,5 +18,6 @@
         <ProjectReference Include="../NoTMS.Auth.Application/NoTMS.Auth.Application.csproj" />
         <ProjectReference Include="../NoTMS.Auth.Contracts/NoTMS.Auth.Contracts.csproj" />
         <ProjectReference Include="../NoTMS.Auth.Infrastructure/NoTMS.Auth.Infrastructure.csproj" />
+        <ProjectReference Include="../../../Libs/NoTMS.Libraries.Exceptions/NoTMS.Libraries.Exceptions.csproj" />
     </ItemGroup>
 </Project>

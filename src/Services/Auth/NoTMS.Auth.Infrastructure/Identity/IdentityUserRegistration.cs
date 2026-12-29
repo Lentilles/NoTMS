@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Security.Claims;
 using System.Threading;
@@ -11,18 +12,12 @@ using Npgsql;
 namespace NoTMS.Auth.Infrastructure.Identity;
 
 internal sealed class IdentityUserRegistration(
-    AuthDbContext db,
-    UserManager<IdentityUser> users,
-    IIntegrationEventPublisher publisher,
-    IDbContextOutbox<AuthDbContext> outbox) : IUserRegistration
-
-internal sealed class IdentityUserRegistration(
     AuthDbContext db, UserManager<IdentityUser> users) : IUserRegistration
 {
-    public async Task<bool> RegisterAsync(RegisterCommand request, CancellationToken cancellationToken)
+    public async Task<UserRegistrationResult> RegisterAsync(RegisterCommand request, CancellationToken cancellationToken)
     {
         //TODO: Подтверждать владение почтой до регистрации
-        await using var transaction = await db.Database.BeginTransactionAsync(cancellationToken);
+        cancellationToken.ThrowIfCancellationRequested();
         var user = new IdentityUser { Email = request.Email, UserName = request.Email };
         IdentityResult result;
         try
@@ -33,21 +28,20 @@ internal sealed class IdentityUserRegistration(
             { SqlState: PostgresErrorCodes.UniqueViolation, ConstraintName: "EmailIndex" or "UserNameIndex" })
         {
             // Another registration can commit between Identity's uniqueness check and the insert.
-            return true;
+            return new UserAlreadyExists();
         }
 
         if (!result.Succeeded)
         {
             return result.Errors.All(error => error.Code is nameof(IdentityErrorDescriber.DuplicateEmail)
-                or nameof(IdentityErrorDescriber.DuplicateUserName));
+                or nameof(IdentityErrorDescriber.DuplicateUserName))
+                ? new UserAlreadyExists()
+                : new UserRegistrationFailed();
         }
 
         db.UserClaims.AddRange(
             new IdentityUserClaim<string> { UserId = user.Id, ClaimType = ClaimTypes.GivenName, ClaimValue = request.FirstName },
             new IdentityUserClaim<string> { UserId = user.Id, ClaimType = ClaimTypes.Surname, ClaimValue = request.LastName });
-        await db.SaveChangesAsync(cancellationToken);
-
-        await transaction.CommitAsync(cancellationToken);
-        return true;
+        return new UserRegistered(Guid.Parse(user.Id));
     }
 }

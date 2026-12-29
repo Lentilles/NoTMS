@@ -12,6 +12,7 @@
     <PackageVersion Include="Scalar.AspNetCore" Version="3.4.4" />
     <PackageVersion Include="Scalar.AspNetCore.Microsoft" Version="3.6.0" />
     <PackageVersion Include="WolverineFx" Version="7.4.1" />
+    <PackageVersion Include="WolverineFx.RuntimeCompilation" Version="7.4.1" />
   </ItemGroup>
   <!-- gRPC and Protocol Buffers -->
   <ItemGroup>
@@ -25,6 +26,7 @@
   <ItemGroup>
     <PackageVersion Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.1" />
     <PackageVersion Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.1" />
+    <PackageVersion Include="Microsoft.EntityFrameworkCore.Relational" Version="11.0.1" />
     <PackageVersion Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
   </ItemGroup>
   <!-- Hosting and logging -->

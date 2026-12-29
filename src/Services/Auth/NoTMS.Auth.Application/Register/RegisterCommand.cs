@@ -8,35 +8,39 @@ using NoTMS.Mediator.Abstraction.Requests;
 namespace NoTMS.Auth.Application.Register;
 
 public sealed record RegisterCommand(string FirstName, string LastName, string Email, string Password)
-    : ICommand<bool>, IRegisterRequest
+    : ITransactionalCommand<UserRegistrationResult>, IRegisterRequest
 {
+    public static bool ShouldCommit(UserRegistrationResult result) => result is UserRegistered;
+
     public override string ToString() => nameof(RegisterCommand);
 }
 
 public interface IUserRegistration
 {
-    Task<bool> RegisterAsync(RegisterCommand request, CancellationToken cancellationToken);
+    Task<UserRegistrationResult> RegisterAsync(RegisterCommand request, CancellationToken cancellationToken);
 }
 
 [UsedImplicitly]
 internal sealed class RegisterCommandHandler(IUserRegistration registration, IIntegrationEventPublisher eventPublisher)
-    : ICommandHandler<RegisterCommand, bool>
+    : ICommandHandler<RegisterCommand, UserRegistrationResult>
 {
-    public async Task<bool> HandleAsync(RegisterCommand request, CancellationToken cancellationToken)
+    public async Task<UserRegistrationResult> HandleAsync(RegisterCommand request, CancellationToken cancellationToken)
     {
-        bool isRegistered = await registration.RegisterAsync(
-            request with
-            {
-                FirstName = request.FirstName.Trim(),
-                LastName = request.LastName.Trim(),
-                Email = request.Email.Trim()
-            }, cancellationToken);
-
-        if (isRegistered)
+        request = request with
         {
-            eventPublisher.Publish(new UserRegisteredEvent())
+            FirstName = request.FirstName.Trim(),
+            LastName = request.LastName.Trim(),
+            Email = request.Email.Trim()
+        };
+
+        var result = await registration.RegisterAsync(request, cancellationToken);
+        if (result is UserRegistered registered)
+        {
+            await eventPublisher.Publish(
+                new UserRegisteredEvent(registered.UserId, $"{request.FirstName} {request.LastName}"),
+                cancellationToken);
         }
 
-        return isRegistered;
+        return result;
     }
 }
